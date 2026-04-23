@@ -17,6 +17,7 @@ type PageData struct {
 
 func main() {
 	mux := http.NewServeMux()
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static/"))))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			NotFoundHandler(w, r)
@@ -60,7 +61,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 func ProfileHandler(w http.ResponseWriter, r *http.Request) {
 	data := PageData{
 		Title:       "Profile",
-		Image:       "https://vm.lepkom.gunadarma.ac.id/assets/front/images/logo-lepkom.png",
+		Image:       "static/logo-lepkom.png",
 		Company:     "LePKom",
 		Description: "Lembaga Pengembangan Komputer (LePKom) is a course institute that facilitates courses/provisioning for competency tests for students.",
 	}
