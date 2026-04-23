@@ -1,0 +1,24 @@
+{{define "projects"}} {{template "layout" .}} {{end}} {{define "content"}}
+<h1>Our Projects</h1>
+
+{{if .Projects}}
+<h2>Total Projects: {{.TotalProjects}}</h2>
+
+<div style="margin-top: 20px">
+  {{range .Projects}}
+  <div
+    style="
+      padding: 15px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    "
+  >
+    {{.}}
+  </div>
+  {{end}}
+</div>
+
+{{else}}
+<p>No projects to display</p>
+{{end}} {{end}}
